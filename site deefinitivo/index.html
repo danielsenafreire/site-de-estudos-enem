@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESTUDOS PARA O ENEM COM DANIEL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>ESTUDOS PARA O ENEM COM DANIEL</h1>
+  <p>Estudando juntos toda semana 🎯</p>
+</header>
+
+<nav>
+  <a href="#atividades">Atividades</a>
+  <a href="#materias">Matérias</a>
+  <a href="#duvidas">Dúvidas</a>
+</nav>
+
+<section id="atividades" class="container">
+  <h2>📚 Atividades da Semana</h2>
+
+  <div class="atividade">
+    <h3>Semana 1 — Linguagens</h3>
+    <ul>
+      <li>Interpretação de texto</li>
+      <li>Funções da linguagem</li>
+      <li>Figuras de linguagem</li>
+      <li>Gêneros textuais</li>
+      <li>Variação linguística</li>
+    </ul>
+  </div>
+
+  <div class="atividade">
+    <h3>Semana 2 — Matemática</h3>
+    <ul>
+      <li>Porcentagem</li>
+      <li>Razão e proporção</li>
+      <li>Regra de três</li>
+      <li>Gráficos e tabelas</li>
+      <li>Funções</li>
+    </ul>
+  </div>
+
+  <div class="atividade">
+    <h3>Semana 2 —  Ciências da Natureza</h3>
+    <br>
+    <ul>
+      <strong>BIOLOGIA</strong>
+      <br><br>
+      <li>Ciclos biogeoquímicos</li>
+      <li>Evolução</li>
+      <li>Ecologia</li>
+      <li>Cadeias e teias alimentares</li>
+      <li>Genética básica</li>
+      <br>
+      <strong>QUÍMICA</strong>
+      <br><br>
+      <li>Química ambiental</li>
+      <li>Ácidos, bases e pH</li>
+      <li>Reações químicas</li>
+      <li>Estequiometria básica</li>
+      <li>Separação de misturas</li>
+      <li>Soluções</li>
+      <br>
+      <strong>FÍSICA</strong>
+      <br><br>
+      <li>Cinemática</li>
+      <li>Leis de Newton</li>
+      <li>Trabalho, potência e energia</li>
+      <li>Eletricidade</li>
+      <li>Ondulatória</li>
+    </ul>
+  </div>
+</section>
+
+<section id="materias" class="container">
+  <h2>🧠 Matérias do ENEM</h2>
+  <div class="cards">
+    <div class="card" onclick="abrirMateria('matematica')">Matemática</div>
+    <div class="card" onclick="abrirMateria('linguagens')">Linguagens</div>
+    <div class="card" onclick="abrirMateria('humanas')">Humanas</div>
+    <div class="card" onclick="abrirMateria('natureza')">Natureza</div>
+    <div class="card" onclick="abrirMateria('redacao')">Redação</div>
+  </div>
+</section>
+
+<section id="duvidas" class="container">
+  <h2>💬 Envie sua dúvida</h2>
+
+  <div class="duvida-card">
+    <input type="text" id="nome" placeholder="Seu nome">
+    <textarea id="mensagem" placeholder="Digite sua dúvida..."></textarea>
+    <button onclick="enviarDuvida()">Enviar dúvida</button>
+  </div>
+</section>
+
+<section id="comentarios" class="container">
+  <div class="comentarios-topo">
+    <h2>📌 Dúvidas da Comunidade</h2>
+    <div class="host-balao" onclick="entrarComoHost()">🔐 Entrar como Host</div>
+  </div>
+
+  <div id="listaComentarios"></div>
+</section>
+
+<footer>
+  <p>Projeto de Estudos ENEM • Feito para estudar em grupo 💚</p>
+</footer>
+
+<!-- ================= FIREBASE + SCRIPT ================= -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCr-S92IEWgvu8X1Pa8FMBvs8J_R4_11Z0",
+  authDomain: "enem-com-mumia.firebaseapp.com",
+  projectId: "enem-com-mumia",
+  storageBucket: "enem-com-mumia.appspot.com",
+  messagingSenderId: "863346173474",
+  appId: "1:863346173474:web:a3741895d851a4b8aa8c7b"
+};
+
+const ADMIN_PASSWORD = "mumia123";
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let isAdmin = false;
+
+function formatarData(data) {
+  return new Date(data).toLocaleString("pt-BR");
+}
+
+// ================= MODAL HOST =================
+function entrarComoHost() {
+  document.getElementById("hostModal").style.display = "flex";
+}
+
+function fecharModal() {
+  document.getElementById("hostModal").style.display = "none";
+  document.getElementById("senhaHost").value = "";
+}
+
+function confirmarHost() {
+  const senhaInput = document.getElementById("senhaHost");
+  const modalBox = document.querySelector(".modal-content");
+  const senha = senhaInput.value.trim();
+
+  // SENHA NORMAL
+  if (senha === ADMIN_PASSWORD) {
+    isAdmin = true;
+    fecharModal();
+    carregarComentarios();
+    alert("Modo Host ativado!");
+
+  // EASTER EGG
+  } else if (senha.toLowerCase() === "louise") {
+    // Criar efeito avermelhado na parte inferior
+    const efeitoVermelho = document.createElement("div");
+    efeitoVermelho.className = "efeito-vermelho";
+    document.body.appendChild(efeitoVermelho);
+
+    // Criar várias rosas emoji
+    for (let i = 0; i < 15; i++) {
+      const rosa = document.createElement("div");
+      rosa.className = "rosa";
+      rosa.style.left = `${Math.random() * 90 + 5}%`;
+      rosa.style.animationDuration = `${2 + Math.random() * 2}s`;
+      rosa.textContent = "🌹";
+      document.body.appendChild(rosa);
+
+      // Remove rosa após animação
+      setTimeout(() => rosa.remove(), 5000);
+    }
+
+    // Remove efeito vermelho depois de 3.5s
+    setTimeout(() => efeitoVermelho.remove(), 3500);
+
+    // Limpar input
+    senhaInput.value = "";
+
+  // SENHA ERRADA
+  } else {
+    modalBox.classList.remove("erro");
+    void modalBox.offsetWidth; // força reflow pra animar de novo
+    modalBox.classList.add("erro");
+    senhaInput.value = "";
+    senhaInput.focus();
+  }
+}
+
+
+
+
+
+// mostrar/ocultar senha
+function toggleSenha() {
+  const input = document.getElementById("senhaHost");
+  input.type = input.type === "password" ? "text" : "password";
+}
+
+// ================= DUVIDAS =================
+async function enviarDuvida() {
+  const nome = document.getElementById("nome").value.trim();
+  const mensagem = document.getElementById("mensagem").value.trim();
+
+  if (!nome || !mensagem) {
+    alert("Preencha todos os campos!");
+    return;
+  }
+
+  await addDoc(collection(db, "comentarios"), {
+    nome,
+    mensagem,
+    resposta: "",
+    dataComentario: new Date(),
+    dataResposta: null
+  });
+
+  document.getElementById("nome").value = "";
+  document.getElementById("mensagem").value = "";
+
+  carregarComentarios();
+}
+
+// ================= COMENTÁRIOS =================
+async function carregarComentarios() {
+  const lista = document.getElementById("listaComentarios");
+  lista.innerHTML = "";
+
+  const q = query(collection(db, "comentarios"), orderBy("dataComentario", "desc"));
+  const snapshot = await getDocs(q);
+
+  snapshot.forEach((docSnap) => {
+    const c = docSnap.data();
+    const id = docSnap.id;
+
+    lista.innerHTML += `
+      <div class="comentario">
+        <strong>${c.nome}</strong>
+        <small>📅 ${formatarData(c.dataComentario)}</small>
+
+        <p>${c.mensagem}</p>
+
+        ${c.resposta ? `
+          <hr>
+          <div class="resposta">
+            <strong>Mumia</strong>
+            <small>🕒 ${formatarData(c.dataResposta)}</small>
+            <p>${c.resposta}</p>
+          </div>
+        ` : ""}
+
+        ${isAdmin ? `
+  <div class="admin-botoes">
+    <button class="responder" title="Responder" onclick="responderComentario('${id}')">💬</button>
+    <button class="excluir" title="Excluir" onclick="excluirComentario('${id}')">🗑️</button>
+  </div>
+` : ""}
+
+      </div>
+    `;
+  });
+}
+
+// ================= ADMIN =================
+async function responderComentario(id) {
+  const resposta = prompt("Digite sua resposta:");
+  if (!resposta) return;
+
+  await updateDoc(doc(db, "comentarios", id), {
+    resposta,
+    dataResposta: new Date()
+  });
+
+  carregarComentarios();
+}
+
+async function excluirComentario(id) {
+  if (!confirm("Excluir este comentário?")) return;
+  await deleteDoc(doc(db, "comentarios", id));
+  carregarComentarios();
+}
+
+// ================= REGISTRO GLOBAL =================
+window.enviarDuvida = enviarDuvida;
+window.entrarComoHost = entrarComoHost;
+window.confirmarHost = confirmarHost;
+window.fecharModal = fecharModal;
+window.toggleSenha = toggleSenha;
+window.responderComentario = responderComentario;
+window.excluirComentario = excluirComentario;
+window.abrirMateria = (m) => window.open(m + ".html", "_blank");
+
+carregarComentarios();
+
+</script>
+
+
+<!-- ================= MODAL HOST ================= -->
+<div id="hostModal" class="modal">
+  <div class="modal-content">
+    <h3>🔐 Entrar como Host</h3>
+    <p>Área restrita para administradores</p>
+
+    <div class="senha-box">
+      <input type="password" id="senhaHost" placeholder="Digite a senha">
+      <span class="toggle-senha" onclick="toggleSenha()">👁️</span>
+    </div>
+
+    <div class="modal-botoes">
+      <button onclick="confirmarHost()">Entrar</button>
+      <button class="cancelar" onclick="fecharModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+<!-- 🌹 EASTER EGG ROSA -->
+<div id="rosaEgg">🌹</div>
+<div id="rosasContainer"></div>
+<!-- 🌹 EASTER EGG ROSA -->
+<div id="rosaEgg">🌹</div>
+<div id="rosasContainer"></div>
+
+<!-- MENU HAMBÚRGUER -->
+<div class="menu-hamburguer" onclick="toggleMenu()">☰</div>
+
+<div id="menuLateral" class="menu-lateral">
+  <div id="overlayMenu" onclick="fecharMenu()"></div>
+
+  <span class="fechar-menu" onclick="toggleMenu()">✕</span>
+
+  <a href="#atividades">📚 Atividades</a>
+  <a href="#materias">🧠 Matérias</a>
+  <a href="#duvidas">💬 Dúvidas</a>
+  <a href="#comentarios">📌 Comunidade</a>
+  <hr class="menu-divisor">
+
+<span class="menu-titulo">🌍 LÍNGUAS ESTRANGEIRAS</span>
+
+<a href="ingles.html">🇺🇸 Inglês</a>
+<a href="espanhol.html">🇪🇸 Espanhol</a>
+<hr class="menu-divisor">
+
+<span class="menu-titulo">✍️ REDAÇÃO</span>
+
+<a href="redacao-pratica.html">📝 Redação – Prática Guiada</a>
+
+
+  <div class="menu-contato">
+<a href="mailto:salas3tlg3@gmail.com" class="contato email">📧 Email</a>
+  <a href="https://wa.me/5571983552712?text=Oi%20vim%20pelo%20site%20ENEM
+" target="_blank" class="contato whatsapp">💬 WhatsApp</a>
+  <a href="https://instagram.com/mumiazwl" target="_blank" class="contato instagram">📸 Instagram</a>
+</div>
+
+</div>
+<script>function toggleMenu() {
+  document.getElementById("menuLateral").classList.toggle("ativo");
+}
+redacao-pratica.html
+
+</script>
+</body>
+</html>
+
+</body>
+</html>

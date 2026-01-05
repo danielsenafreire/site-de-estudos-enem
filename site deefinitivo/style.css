@@ -1,0 +1,781 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #070a12;
+  color: #e6edff;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: linear-gradient(90deg, #0b1e3a, #1e4fbf);
+  padding: 30px;
+  text-align: center;
+}
+
+/* ===== NAV ===== */
+nav {
+  background-color: #000;
+  padding: 12px;
+  text-align: center;
+}
+
+nav a {
+  color: #3f7cff;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: #7aa7ff;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  padding: 40px;
+  text-align: center;
+}
+
+/* ===== ATIVIDADES ===== */
+/* ===== ATIVIDADES (BALÃO PADRÃO ARREDONDADO) ===== */
+.atividade {
+  width: 100%;
+  max-width: 900px;
+  background: linear-gradient(180deg, #0e1a2b, #0a1322);
+  border-left: 5px solid #4da3ff;
+  border-radius: 14px;              /* 🔴 ISSO resolve */
+  padding: 22px 26px;
+  margin: 20px auto;
+  text-align: left;
+  box-shadow: 0 0 20px rgba(0,0,0,0.45);
+}
+
+/* Título */
+.atividade h3 {
+  color: #7aa7ff;
+  margin-bottom: 12px;
+}
+
+/* Lista */
+.atividade ul {
+  margin-left: 18px;
+}
+
+.atividade li {
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+
+.atividade h3 {
+  margin-bottom: 10px;
+  color: #7aa7ff;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.card {
+  background-color: #0e1626;
+  padding: 20px;
+  width: 150px;
+  border-radius: 8px;
+  border: 1px solid #3f7cff;
+  cursor: pointer;
+}
+
+/* ===== DUVIDAS ===== */
+.duvida-card {
+  background: linear-gradient(135deg, #0b1e3a, #143a7a);
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 0 15px rgba(63, 124, 255, 0.45);
+}
+
+.duvida-card input,
+.duvida-card textarea {
+  background: #000;
+  border: 1px solid #3f7cff;
+  border-radius: 8px;
+  padding: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.duvida-card textarea {
+  resize: none;
+  height: 120px;
+}
+
+.duvida-card input::placeholder,
+.duvida-card textarea::placeholder {
+  color: #a9c1ff;
+}
+
+.duvida-card button {
+  background: #3f7cff;
+  color: #000;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.duvida-card button:hover {
+  background: #7aa7ff;
+  transform: scale(1.03);
+}
+
+/* ===== COMENTÁRIOS ===== */
+.comentarios-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.host-balao {
+  background: linear-gradient(135deg, #0a1a2e, #0f3d5f);
+  color: #00c8ff;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 8px #00c8ff, 0 0 15px #00c8ff33;
+  transition: all 0.3s ease;
+  user-select: none;
+  position: relative;
+}
+
+.host-balao::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-width: 8px;
+  border-style: solid;
+  border-color: transparent transparent transparent #3f7cff;
+}
+
+.host-balao:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 15px #00c8ff, 0 0 30px #00c8ff66, 0 0 45px #00c8ff99;
+}
+
+.comentario {
+  border: 1px solid #3f7cff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.comentario strong {
+  color: #3f7cff;
+}
+
+.resposta {
+  margin-top: 10px;
+  padding: 10px;
+  background: #0b1e3a;
+  border-left: 3px solid #3f7cff;
+}
+
+/* ===== ADMIN BOTOES ===== */
+.admin-botoes {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.admin-botoes button {
+  background: #00121f;
+  color: #00c8ff;
+  border: 1px solid #00c8ff;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.2s;
+}
+
+.admin-botoes button:hover {
+  background: #00c8ff;
+  color: #00121f;
+  transform: scale(1.1);
+  box-shadow: 0 0 10px #00c8ff, 0 0 20px #00c8ff66;
+}
+
+.admin-botoes .excluir {
+  border-color: #ff4d4d;
+  color: #ff4d4d;
+}
+
+.admin-botoes .excluir:hover {
+  background: #ff4d4d;
+  color: #00121f;
+  box-shadow: 0 0 10px #ff4d4d, 0 0 20px #ff4d4d66;
+}
+
+/* ===== MODAL HOST ===== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(4px);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #0a1a2e, #0f3d5f);
+  padding: 25px 35px;
+  border-radius: 15px;
+  width: 320px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+  transition: all 0.2s ease;
+}
+
+.modal-content.erro {
+  animation: shake 0.35s;
+  box-shadow: 0 0 25px rgba(255, 50, 50, 0.9);
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+.senha-box {
+  position: relative;
+  margin: 15px 0;
+}
+
+.senha-box input {
+  width: 100%;
+  padding: 12px 40px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid #00c8ff;
+  background: #00121f;
+  color: #c0f0ff;
+  font-size: 14px;
+}
+
+.toggle-senha {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 18px;
+  color: #00c8ff;
+}
+
+/* ===== EASTER EGG ===== */
+.rosa {
+  position: fixed;
+  bottom: 0;
+  font-size: 32px;
+  pointer-events: none;
+  z-index: 9999;
+  /* sem background, só o emoji */
+  animation: subirRosa 4s ease-out forwards;
+}
+
+@keyframes subirRosa {
+  0% { transform: translateY(0) scale(0.8); opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-300px) scale(1); opacity: 0; }
+}
+
+.efeito-vermelho {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  background: linear-gradient(to top, rgba(255,0,0,0.2), transparent);
+  pointer-events: none;
+  z-index: 9998;
+}
+/* ===== BOTÕES DO MODAL HOST ===== */
+.modal-botoes button {
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Botão Entrar */
+.modal-botoes button:first-child {
+  background: #00c8ff;
+  color: #00121f;
+  box-shadow: 0 0 10px rgba(0, 200, 255, 0.6);
+}
+
+.modal-botoes button:first-child:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 200, 255, 0.8);
+}
+
+/* Botão Cancelar */
+.modal-botoes .cancelar {
+  background: #333;
+  color: #fff;
+}
+
+.modal-botoes .cancelar:hover {
+  background: #555;
+  color: #fff;
+}
+/* ===== CARDS DE MATÉRIAS ===== */
+.cards .card {
+  background-color: #0e1626;
+  padding: 20px;
+  width: 150px;
+  border-radius: 8px;
+  border: 1px solid #3f7cff;
+  color: #00c8ff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  text-align: center;
+}
+
+.cards .card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #3f7cff, 0 0 20px #3f7cff66;
+  background: linear-gradient(135deg, #0b1e3a, #143a7a);
+}
+
+/* ===== BOTÕES DE DOCS ===== */
+.botao-docs {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 25px;
+  background: #3f7cff;
+  color: #000;
+  font-weight: bold;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.botao-docs:hover {
+  background: #7aa7ff;
+  transform: scale(1.05);
+}
+/* ☰ BOTÃO MENU */
+.menu-hamburguer {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1001;
+  color: #3f7cff;
+  background: #000;
+  padding: 6px 12px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #3f7cff;
+}
+
+/* MENU LATERAL */
+.menu-lateral {
+  position: fixed;
+  top: 0;
+  left: -60%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(180deg, #070a12, #0b1e3a);
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: 0.3s ease;
+  z-index: 1000;
+  box-shadow: 5px 0 20px rgba(63,124,255,0.4);
+}
+
+.menu-lateral a {
+  color: #7aa7ff;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.menu-lateral a:hover {
+  color: #fff;
+}
+
+/* FECHAR */
+.fechar-menu {
+  font-size: 22px;
+  cursor: pointer;
+  align-self: flex-end;
+  color: #3f7cff;
+}
+
+/* MENU ATIVO */
+.menu-lateral.ativo {
+  left: 0;
+}
+.menu-contato {
+  margin-top: auto;
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-contato .contato {
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.3s;
+  color: #fff;
+}
+
+/* cores individuais */
+.menu-contato .email {
+  background: linear-gradient(135deg, #3aa655, #1e7f43);
+}
+
+.menu-contato .whatsapp {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+
+.menu-contato .instagram {
+  background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #bc1888);
+}
+
+/* efeito hover */
+.menu-contato .contato:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+/* ===== AUMENTAR BOTÕES DO TOPO (NAV) ===== */
+nav a {
+  padding: 14px 28px;      /* aumenta área clicável */
+  font-size: 1.05rem;     /* texto um pouco maior */
+  border-radius: 10px;    /* mais moderno */
+}
+
+/* opcional: efeito ao passar o mouse */
+nav a:hover {
+  transform: scale(1.05);
+}
+/* ===== AUMENTAR TAMANHO DOS BOTÕES DO TOPO ===== */
+nav a {
+  font-size: 1.2rem;      /* aumenta o texto */
+  padding: 18px 24px;    /* aumenta o botão em si */
+}
+
+/* mantém alinhado */
+nav {
+  gap: 0; /* garante que não aumente espaço entre eles */
+}
+.menu-divisor {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin: 15px 0;
+}
+
+.menu-titulo {
+  display: block;
+  margin: 10px 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+  opacity: 0.8;
+}
+/* ===== BOTÕES DE AÇÃO (AZUL PADRÃO DO SITE) ===== */
+.atividade button {
+  background: linear-gradient(135deg, #1e4fbf, #3f7cff);
+  color: #000;
+  border: none;
+  padding: 14px 26px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.25s ease;
+  box-shadow: 0 0 12px rgba(63, 124, 255, 0.45);
+}
+
+/* Hover */
+.atividade button:hover {
+  background: linear-gradient(135deg, #3f7cff, #7aa7ff);
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(122, 167, 255, 0.8);
+}
+
+/* Clique */
+.atividade button:active {
+  transform: scale(0.96);
+}
+.topo-pagina {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.conteudo-linguas {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+.card {
+  background: #111;
+  border-left: 4px solid #1e88e5; /* azul */
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+.card h2 {
+  margin-bottom: 10px;
+}
+
+.card ul {
+  padding-left: 20px;
+}
+
+.card.alerta {
+  border-left-color: #e53935;
+}
+
+.obs {
+  margin-top: 10px;
+  font-style: italic;
+}
+
+.botoes-acoes {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.btn-azul {
+  background: #1e88e5;
+  color: white;
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-azul:hover {
+  background: #1565c0;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid #1e88e5;
+  color: #1e88e5;
+  padding: 14px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.conteudo-linguas {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.bloco {
+  background: linear-gradient(180deg, #0b1a2d, #060d18);
+  border-left: 4px solid #2da8ff;
+  padding: 20px;
+  border-radius: 12px;
+  color: #eaeaea;
+  width: 100%;
+}
+
+.bloco h3 {
+  color: #2da8ff;
+  margin-bottom: 10px;
+}
+
+.bloco ul {
+  padding-left: 18px;
+}
+
+.bloco li {
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+/* FORÇA layout largo dos balões */
+.lista-balões {
+  display: block !important;
+  width: 100%;
+}
+
+.lista-balões .bloco {
+  width: 100% !important;
+  max-width: none !important;
+  display: block !important;
+}
+
+/* se algum pai estiver em flex/grid, neutraliza */
+.pagina-espanhol {
+  display: block !important;
+}
+/* ===== PÁGINA ESPANHOL / LÍNGUAS ===== */
+
+.pagina-linguas {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.topo-linguas {
+  margin-bottom: 30px;
+}
+
+.topo-linguas h1 {
+  color: #4da3ff;
+  margin-bottom: 10px;
+}
+
+.topo-linguas p {
+  color: #cfcfcf;
+}
+
+/* Container dos cards */
+.lista-conteudos {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* CARD GRANDE (resolve o problema do “magro”) */
+.card-lingua {
+  width: 100%;
+  background: linear-gradient(180deg, #0e1a2b, #0a1322);
+  border-left: 5px solid #4da3ff;
+  border-radius: 12px;
+  padding: 20px 25px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+/* Títulos dos cards */
+.card-lingua h2 {
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+/* Listas */
+.card-lingua ul {
+  margin-left: 18px;
+}
+
+.card-lingua li {
+  margin-bottom: 6px;
+  color: #e0e0e0;
+}
+
+/* Texto de destaque */
+.card-lingua .destaque {
+  margin-top: 12px;
+  color: #ffd369;
+  font-style: italic;
+}
+
+/* Card de alerta */
+.card-lingua.alerta {
+  border-left-color: #ff4d4d;
+}
+
+/* Botões */
+.acoes-linguas {
+  margin-top: 40px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-principal {
+  background: #1e90ff;
+  color: white;
+  padding: 14px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-principal:hover {
+  background: #3aa0ff;
+}
+
+.btn-secundario {
+  border: 2px solid #1e90ff;
+  color: #1e90ff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.btn-secundario:hover {
+  background: #1e90ff;
+  color: white;
+}
+/* ===== BOTÃO VOLTAR AO SITE ===== */
+.btn-voltar {
+  display: inline-block;
+  margin: 25px;
+  padding: 14px 26px;
+  background: linear-gradient(135deg, #1e4fbf, #3f7cff);
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(63, 124, 255, 0.45);
+  transition: 0.25s ease;
+}
+
+.btn-voltar:hover {
+  background: linear-gradient(135deg, #3f7cff, #7aa7ff);
+  transform: translateY(-3px);
+  box-shadow: 0 0 20px rgba(122, 167, 255, 0.8);
+}
+
+.btn-voltar:active {
+  transform: scale(0.96);
+}
